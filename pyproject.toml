@@ -1,0 +1,59 @@
+[build-system]
+requires = [
+    "setuptools", 
+    "setuptools_scm",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robotodo-algos-ml"
+dynamic = ["version"]
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+dependencies = [
+    # TODO
+    "robotodo-core @ git+https://github.com/robotodo-platform/robotodo-core.git@221acd1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest", 
+]
+lint = [
+    "ruff",
+]
+mod_pi0 = [
+    "jax",
+    "jaxtyping",
+    "optax",
+    "einops",
+    "flax!=0.11,<0.13.0",
+    "fsspec[gcs]>=2024.6.0",
+    "orbax-checkpoint>=0.11.13",
+    "sentencepiece",
+    "platformdirs",
+]
+mod_pi0_test = [
+    "robotodo-algos-ml[test]",
+    "openpi-client @ git+https://github.com/Physical-Intelligence/openpi.git#subdirectory=packages/openpi-client",
+    "openpi @ git+https://github.com/Physical-Intelligence/openpi.git",
+]
+
+[tool.setuptools.packages.find]
+where = ["packages"]
+namespaces = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["packages"]
+addopts = "--import-mode=importlib --doctest-modules"
+
+[tool.ruff]
+line-length = 80
+indent-width = 4
+target-version = "py311"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
